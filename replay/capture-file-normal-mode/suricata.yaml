@@ -1,0 +1,14 @@
+%YAML 1.1
+---
+
+outputs:
+  - pcap-log:
+      enabled: yes
+      mode: normal
+      filename: log.pcap
+      conditional: alerts
+
+af-packet:
+  - interface: default
+
+runmode: workers

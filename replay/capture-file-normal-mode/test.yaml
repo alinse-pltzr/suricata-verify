@@ -1,0 +1,22 @@
+requires:
+  min-version: 9
+  os: linux
+
+tcpreplay_args:
+  - --pps=100
+
+timeout: 5
+
+pcap: smallFlows.pcap
+
+rules: test.rules
+
+args:
+- -k none -s test.rule
+
+checks:
+  - filter:
+      count: 1 # muss noch gezählt werden wie viele alerts das pcap erzeugt
+      match:
+        event_type: alert
+        alert.capture_file: "log.pcap"
